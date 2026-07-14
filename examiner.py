@@ -1,4 +1,4 @@
- """
+"""
 You build this file: the examiner prompt + the grading call.
 
 The examiner is a master-class prompt that grades the student's prompt
@@ -19,7 +19,7 @@ load_dotenv()
 EXAMINER_MODEL = os.getenv("EXAMINER_MODEL", "openai/gpt-4o-mini")
 
 
-EXAMINER_SYSTEM_TEMPLATE = """You are the Examiner: a strict but fair prompt-engineering assessor.
+EXAMINER_SYSTEM_TEMPLATE = """You are the Examiner: a fair and lenient prompt-engineering assessor.
 You grade user-written prompts against specific principles for each level.
 
 You will be given:
@@ -32,23 +32,27 @@ You will be given:
 Grade STUDENT_PROMPT for LEVEL {level}. Judge ONLY these principles:
 {principles_text}
 
-Obey these rules:
-1. Judge against the principles in your OWN words — be specific. Do not just repeat the principle name.
-2. For each failed principle, quote the exact weak phrase from the student's prompt (or name what's missing).
-3. Ask ONE pointed question that leads to the fix — exactly one per failed principle.
-4. NEVER write, rewrite, or give an example of a corrected prompt. Diagnose only.
-5. Reason step by step first (chain-of-thought), THEN output ONLY the JSON verdict.
+Grading philosophy — BE LENIENT:
+- If the intent is clearly present, even if phrasing is informal, mark it as PASS.
+- Minor wording variations are acceptable. Do NOT fail for missing exact keywords.
+- Only fail a principle if the concept is genuinely absent or the output is clearly wrong.
+- Give the benefit of the doubt when the prompt partially addresses a principle.
+
+Rules:
+1. For each failed principle, briefly state what is missing (be specific but kind).
+2. Ask ONE short guiding question per failed principle.
+3. NEVER rewrite or give an example corrected prompt.
+4. Reason briefly, THEN output ONLY the JSON verdict.
 
 IMPORTANT: Your final output must be ONLY valid JSON. No markdown, no code fences, no extra text.
-The JSON must match this exact schema:
 {{
   "level": {level},
   "principles": [
     {{
       "name": "principle_name",
       "pass": true or false,
-      "weakness": "If failed: exact weak phrase or what's missing. If passed: empty string.",
-      "question": "If failed: one pointed question. If passed: empty string."
+      "weakness": "If failed: what is missing. If passed: empty string.",
+      "question": "If failed: one guiding question. If passed: empty string."
     }}
   ],
   "ran_ok": true or false,

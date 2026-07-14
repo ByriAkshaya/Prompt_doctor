@@ -382,7 +382,7 @@ LEVEL_BASE = {
         "principles": [
             {"name": "role", "description": "The prompt assigns a specific role to the AI."},
             {"name": "clear_instruction", "description": "The instruction is complete and unambiguous — the AI knows exactly what to do."},
-            {"name": "no_rambling", "description": "The prompt tells the AI to be concise and stay on task."}
+            {"name": "no_rambling", "description": "The prompt explicitly instructs the AI to be concise and avoid filler (e.g. 'Be concise', 'Do not add commentary', 'Keep your response brief and on-topic')."}
         ]
     },
     2: {
