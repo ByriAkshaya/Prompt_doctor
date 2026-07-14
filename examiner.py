@@ -1,4 +1,4 @@
-"""
+ """
 You build this file: the examiner prompt + the grading call.
 
 The examiner is a master-class prompt that grades the student's prompt
